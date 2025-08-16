@@ -1,9 +1,12 @@
 ;; kanata-dvorak-caps2ctrl.kbd
 ;; Permanent CapsLock -> Left Control, and base layer is US Dvorak
 
+
 (defcfg
   ;; allow kanata to process keys not explicitly in defsrc (optional)
   process-unmapped-keys yes
+  concurrent-tap-hold     yes
+  allow-hardware-repeat   no
 )
 
 (defsrc
@@ -14,21 +17,124 @@
   lctl lmet lalt           spc            ralt rmet rctl
 )
 
+;; 1) Aliases
+;; --- helpers: "Shift only" symbol outputs, Ctrl combos pass through ---
+
+(defalias
+;; If Ctrl+Alt are held and base is dvorak → switch to plain.
+  ;; If Ctrl+Alt are held and base is plain  → switch to dvorak.
+  ;; Otherwise, just send Space.
+  tog_base
+  (switch
+    ((and (input real lctl) (input real lalt) (base-layer dvorak))) (layer-switch plain) break
+    ((and (input real lctl) (input real lalt) (base-layer plain)))  (layer-switch dvorak) break
+    () spc break
+  )
+
+c_lparen
+  (switch
+
+    ((and (or (input real lsft) (input real rsft))
+          (or (input real lctl) (input real rctl))))
+      (unmod lctl lsft c) break
+
+    ((or (input real lsft) (input real rsft))) (unmod lsft 9 ) break
+    () c break
+  )
+
+p_plus
+  (switch
+
+    ((and (or (input real lsft) (input real rsft))
+          (or (input real lctl) (input real rctl))))
+      (unmod lctl lsft p) break
+
+    ((or (input real lsft) (input real rsft))) (unmod lsft = ) break
+    () p break
+  )
+
+m_equal
+  (switch
+
+    ((and (or (input real lsft) (input real rsft))
+          (or (input real lctl) (input real rctl))))
+      (unmod lctl lsft m) break
+
+    ((or (input real lsft) (input real rsft))) (unmod = ) break
+    () m break
+  )
+b_bang
+  (switch
+
+    ((and (or (input real lsft) (input real rsft))
+          (or (input real lctl) (input real rctl))))
+      (unmod lctl lsft b) break
+
+    ((or (input real lsft) (input real rsft))) (unmod lsft 1 ) break
+    () b break
+  )
+r_bracket
+  (switch
+
+    ((and (or (input real lsft) (input real rsft))
+          (or (input real lctl) (input real rctl))))
+      (unmod lctl lsft r) break
+
+    ((or (input real lsft) (input real rsft))) (unmod [ ) break
+    () r break
+  )
+l_brace
+  (switch
+
+    ((and (or (input real lsft) (input real rsft))
+          (or (input real lctl) (input real rctl))))
+      (unmod lctl lsft l) break
+
+    ((or (input real lsft) (input real rsft))) (unmod ] ) break
+    () l break
+  )
+
+v_paren
+  (switch
+
+    ((and (or (input real lsft) (input real rsft))
+          (or (input real lctl) (input real rctl))))
+      (unmod lctl lsft v) break
+
+    ((or (input real lsft) (input real rsft))) (unmod lsft 9 ) break
+    () v break
+  )
+
+)
+
+;; 2) In your deflayer, replace the spot where "c" currently is with @c_bang
+;; ...example row fragment:
+;; z x @c_bang v b n m , . /
+
 ;; first deflayer = active base layer when kanata starts
-(deflayer base
+(deflayer dvorak
   ;; top row: grv, numbers, brackets, backspace
   grv  1    2    3    4    5    6    7    8    9    0    [    ]    bspc
 
   ;; QWERTY -> Dvorak top alpha row
-  tab  ;    ,    .    p    y    f    g    c    r    l    /    =    \
+  tab  ;    ,    .    p    y    f    g    @c_lparen    @r_bracket    @l_brace    /    =    \
 
   ;; NOTE: here we replace the 'caps' position with lctl so the physical CapsLock sends Left-Control
   lctl a    o    e    u    i    d    h    t    n    s    -    ret
 
   ;; shifted/home/lsft row mapping for Dvorak (mirrors wiki example)
-  lsft '    q    j    k    x    b    m    w    v    z    rsft
+  lsft '    q    j    k    x    @b_bang    @m_equal    w    @v_paren   z    rsft
 
   ;; modifiers + space row are kept the same (transparent / standard)
-  lctl lmet lalt           spc            ralt rmet rctl
+  lctl lmet lalt           @tog_base ralt rmet rctl
 )
+
+(deflayer plain
+  grv 1 2 3 4 5 6 7 8 9 0 - = bspc
+  tab q w e r t y u i o p [ ] \
+  lctl a s d f g h j k l ; ' ret
+  lsft z x c v b n m , . / rsft
+  lctl lmet lalt           @tog_base     ralt rmet rctl
+)
+
 
