@@ -1,0 +1,34 @@
+;; kanata-dvorak-caps2ctrl.kbd
+;; Permanent CapsLock -> Left Control, and base layer is US Dvorak
+
+(defcfg
+  ;; allow kanata to process keys not explicitly in defsrc (optional)
+  process-unmapped-keys yes
+)
+
+(defsrc
+  grv  1    2    3    4    5    6    7    8    9    0    -    =    bspc
+  tab  q    w    e    r    t    y    u    i    o    p    [    ]    \
+  caps a    s    d    f    g    h    j    k    l    ;    '    ret
+  lsft z    x    c    v    b    n    m    ,    .    /    rsft
+  lctl lmet lalt           spc            ralt rmet rctl
+)
+
+;; first deflayer = active base layer when kanata starts
+(deflayer base
+  ;; top row: grv, numbers, brackets, backspace
+  grv  1    2    3    4    5    6    7    8    9    0    [    ]    bspc
+
+  ;; QWERTY -> Dvorak top alpha row
+  tab  ;    ,    .    p    y    f    g    c    r    l    /    =    \
+
+  ;; NOTE: here we replace the 'caps' position with lctl so the physical CapsLock sends Left-Control
+  lctl a    o    e    u    i    d    h    t    n    s    -    ret
+
+  ;; shifted/home/lsft row mapping for Dvorak (mirrors wiki example)
+  lsft '    q    j    k    x    b    m    w    v    z    rsft
+
+  ;; modifiers + space row are kept the same (transparent / standard)
+  lctl lmet lalt           spc            ralt rmet rctl
+)
+

@@ -6,10 +6,12 @@
   fallthrough true ;; we're explicitly mapping most keys here
 )
 
+
 (defalias
   lshf (around lsft (layer-toggle shifted))  ;; Left Shift = hold Shift + enable 'shifted'
-  rshf (around rsft (layer-toggle shifted))  ;; Right Shift = same
+  rshf (around rsft (layer-next shifted))  ;; Right Shift = same
 )
+
 
 ;; Source physical layout (US ANSI 60% style mapping from the tutorial)
 (defsrc
