@@ -6,10 +6,10 @@
   fallthrough true ;; we're explicitly mapping most keys here
 )
 
-;;(defalias
-;;  lshf (around lsft (layer-toggle shifted))  ;; Left Shift = hold Shift + enable 'shifted'
-;;  rshf (around rsft (layer-toggle shifted))  ;; Right Shift = same
-;;)
+(defalias
+  lshf (around lsft (layer-toggle shifted))  ;; Left Shift = hold Shift + enable 'shifted'
+  rshf (around rsft (layer-toggle shifted))  ;; Right Shift = same
+)
 
 ;; Source physical layout (US ANSI 60% style mapping from the tutorial)
 (defsrc
@@ -33,11 +33,19 @@
   lctl a  o  e  u  i  d  h  t  n  s  - ret
 
   ;; QWERTY bottom row -> Dvorak bottom: ; q j k x b m w v z
-  lsft '  q  j  k  x  b  m  w  v  z rsft
+  @lshf '  q  j  k  x  b  m  w  v  z @rshf
 
   ;; modifiers (leave as-is)
   lctl lmet lalt spc ralt rmet cmp rctl
 )
+(deflayer shifted
+  _ _ _ _ _ _ _ _ _ _ _ _ _ _
+  _ _ _ _ S-= _ _ _ S-9 [ S-[ _ _ _
+  _ _ _ _ _ _ _ _ _ _ _ _ _
+  _ _ _ _ _ _ S-1 = S-0 ] S-] _
+  _ _ _ _ _ _ _ _
+)
+
 
 ;; set the starting layer
 ;;(defalias base dvorak)
