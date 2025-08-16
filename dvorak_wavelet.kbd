@@ -1,0 +1,44 @@
+;; file: qwerty->dvorak.kbd
+(defcfg
+  ;; Replace the device path with your keyboard's device in /dev/input/by-id
+  input  (device-file "/dev/input/by-path/platform-i8042-serio-0-event-kbd")
+  output (uinput-sink "kmonad-uinput")
+  fallthrough true ;; we're explicitly mapping most keys here
+)
+
+;;(defalias
+;;  lshf (around lsft (layer-toggle shifted))  ;; Left Shift = hold Shift + enable 'shifted'
+;;  rshf (around rsft (layer-toggle shifted))  ;; Right Shift = same
+;;)
+
+;; Source physical layout (US ANSI 60% style mapping from the tutorial)
+(defsrc
+  grv 1 2 3 4 5 6 7 8 9 0 - = bspc
+  tab q w e r t y u i o p [ ] \ 
+  caps a s d f g h j k l ; ' ret
+  lsft z x c v b n m , . / rsft
+  lctl lmet lalt spc ralt rmet cmp rctl
+)
+
+;; Base layer: emit/us Dvorak characters
+;; NOTE: order must match defsrc above exactly
+(deflayer dvorak
+  ;; top row: ` 1 2 3 4 5 6 7 8 9 0 - =
+  grv 1 2 3 4 5 6 7 8 9 0 - = bspc
+
+  ;; QWERTY top letter row -> Dvorak top: ' , . p y f g c r l / =
+  tab  ;  ,  .  p  y  f  g  c  r  l  /  =  \
+
+  ;; QWERTY home row -> Dvorak home: a o e u i d h t n s -
+  lctl a  o  e  u  i  d  h  t  n  s  - ret
+
+  ;; QWERTY bottom row -> Dvorak bottom: ; q j k x b m w v z
+  lsft '  q  j  k  x  b  m  w  v  z rsft
+
+  ;; modifiers (leave as-is)
+  lctl lmet lalt spc ralt rmet cmp rctl
+)
+
+;; set the starting layer
+;;(defalias base dvorak)
+
