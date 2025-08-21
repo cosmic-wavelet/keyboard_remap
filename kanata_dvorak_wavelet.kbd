@@ -53,6 +53,7 @@ p_plus
     () p break
   )
 
+
 m_equal
   (switch
 
@@ -73,6 +74,7 @@ b_bang
     ((or (input real lsft) (input real rsft))) (unmod lsft 1 ) break
     () b break
   )
+  
 r_bracket
   (switch
 
@@ -90,7 +92,7 @@ l_brace
           (or (input real lctl) (input real rctl))))
       (unmod lctl lsft l) break
 
-    ((or (input real lsft) (input real rsft))) (unmod ] ) break
+    ((or (input real lsft) (input real rsft))) (unmod lsft [ ) break
     () l break
   )
 
@@ -101,11 +103,24 @@ v_paren
           (or (input real lctl) (input real rctl))))
       (unmod lctl lsft v) break
 
-    ((or (input real lsft) (input real rsft))) (unmod lsft 9 ) break
+    ((or (input real lsft) (input real rsft))) (unmod ] ) break
     () v break
   )
 
 )
+z_paren
+  (switch
+
+    ((and (or (input real lsft) (input real rsft))
+          (or (input real lctl) (input real rctl))))
+      (unmod lctl lsft z) break
+
+    ((or (input real lsft) (input real rsft))) (unmod lsft ] ) break
+    () z break
+  )
+
+)
+
 
 ;; 2) In your deflayer, replace the spot where "c" currently is with @c_bang
 ;; ...example row fragment:
